@@ -1,7 +1,7 @@
 <?php
 class Persona_model extends CI_Model
 {
-    public function c($nombre, $idPaisNace)
+    public function c($nombre, $idPaisNace, $idPaisVive)
     {
         if ($nombre == '') {
             throw new Exception("El nombre de persona no puede estar vacío");
@@ -11,6 +11,7 @@ class Persona_model extends CI_Model
         $persona->nombre = $nombre;
 
         $persona->nace = R::load('pais', $idPaisNace);
+        $persona->vive = R::load('pais', $idPaisVive);
         R::store($persona);
 
     }
@@ -39,7 +40,7 @@ class Persona_model extends CI_Model
         return R::load('persona', $id);
     }
 
-    public function u($id, $nombre)
+    public function u($id, $nombre, $idPaisNace, $idPaisVive)
     {
         if ($nombre == '') {
             throw new Exception("El nombre de persona no puede estar vacío");
@@ -50,6 +51,8 @@ class Persona_model extends CI_Model
         }
 
         $persona->nombre = $nombre;
+        $persona->nace = R::load('pais', $idPaisNace);
+        $persona->vive = R::load('pais', $idPaisVive);
         R::store($persona);
     }
 }

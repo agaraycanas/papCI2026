@@ -17,9 +17,11 @@ class Persona extends CI_Controller
     {
         $nombre = isset($_POST['nombre']) ? $_POST['nombre'] : null;
         $idPaisNace = isset($_POST['idPaisNace']) ? $_POST['idPaisNace'] : null;
+        $idPaisVive = isset($_POST['idPaisVive']) ? $_POST['idPaisVive'] : null;
+
         $this->load->model('Persona_model');
         try {
-            $this->Persona_model->c($nombre, $idPaisNace);
+            $this->Persona_model->c($nombre, $idPaisNace, $idPaisVive);
             header('Location:' . base_url() . 'persona/r');
         } catch (Exception $e) {
             prg($e->getMessage(), 'persona/c');
@@ -62,9 +64,12 @@ class Persona extends CI_Controller
     {
         $id = isset($_POST['id']) ? $_POST['id'] : null;
         $nombre = isset($_POST['nombre']) ? $_POST['nombre'] : null;
+        $idPaisNace = isset($_POST['idPaisNace']) ? $_POST['idPaisNace'] : null;
+        $idPaisVive = isset($_POST['idPaisVive']) ? $_POST['idPaisVive'] : null;
+
         $this->load->model('Persona_model');
         try {
-            $this->Persona_model->u($id, $nombre);
+            $this->Persona_model->u($id, $nombre, $idPaisNace, $idPaisVive);
             header('Location:' . base_url() . 'persona/r');
         } catch (Exception $e) {
             prg($e->getMessage(), 'persona/u?id=' . $id);

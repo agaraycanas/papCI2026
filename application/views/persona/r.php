@@ -1,4 +1,4 @@
-<?php R::aliases(['nace' => 'pais']); ?>
+<?php R::aliases(['nace' => 'pais', 'vive' => 'pais']); ?>
 <div class="container">
     <button onclick="window.location.href='<?= base_url() . 'persona/c' ?>'" autofocus="autofocus">
         Crear
@@ -8,6 +8,7 @@
         <thead>
             <th>Nombre</th>
             <th>País de nacimiento</th>
+            <th>País de residencia</th>
             <th>Editar</th>
             <th>Borrar</th>
         </thead>
@@ -16,6 +17,8 @@
                 <tr>
                     <td><?= $persona->nombre ?></td>
                     <td><?= $persona->nace != null ? $persona->nace->nombre : '-' ?></td>
+                    <td><?= $persona->vive != null ? $persona->vive->nombre : '-' ?></td>
+
                     <td>
                         <form id="idFormEditar" action="<?= base_url() ?>persona/u" method="get">
                             <input type="hidden" name="id" value="<?= $persona->id ?>" />

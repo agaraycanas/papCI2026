@@ -12,6 +12,16 @@
                 <?php endforeach; ?>
             </select>
         </fieldset>
+
+        <fieldset>
+            <legend>País de residencia</legend>
+            <select name="idPaisVive">
+                <?php foreach ($paises as $pais): ?>
+                    <option value="<?= $pais->id ?>"><?= $pais->nombre ?></option>
+                <?php endforeach; ?>
+            </select>
+        </fieldset>
+
         <input type="submit" />
     </form>
 </div>
