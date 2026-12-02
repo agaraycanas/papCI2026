@@ -1,0 +1,56 @@
+<?php
+class Persona_model extends CI_Model
+{
+    public function c($nombre, $idPaisNace)
+    {
+        if ($nombre == '') {
+            throw new Exception("El nombre de persona no puede estar vacío");
+        }
+
+        $persona = R::dispense('persona');
+        $persona->nombre = $nombre;
+
+        $persona->nace = R::load('pais', $idPaisNace);
+        R::store($persona);
+
+    }
+    public function r()
+    {
+        return R::findAll('persona');
+    }
+    public function d($id)
+    {
+        if ($id == null) {
+            throw new Exception("El id de persona no puede ser nulo");
+        }
+        if (R::findOne('persona', 'id=:id', [':id' => $id]) == null) {
+            throw new Exception("El persona de id $id no existe");
+        }
+        R::trash('persona', $id);
+    }
+    public function getById($id)
+    {
+        if ($id == null) {
+            throw new Exception("El id de persona no puede ser nulo");
+        }
+        if (R::findOne('persona', 'id=:id', [':id' => $id]) == null) {
+            throw new Exception("El persona de id $id no existe");
+        }
+        return R::load('persona', $id);
+    }
+
+    public function u($id, $nombre)
+    {
+        if ($nombre == '') {
+            throw new Exception("El nombre de persona no puede estar vacío");
+        }
+        $persona = R::load('persona', $id);
+        if ($persona->id == 0) {
+            throw new Exception("El id de persona no existe");
+        }
+
+        $persona->nombre = $nombre;
+        R::store($persona);
+    }
+}
+?>
