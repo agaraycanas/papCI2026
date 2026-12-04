@@ -9,7 +9,9 @@ class Persona extends CI_Controller
     function c()
     {
         $this->load->model('Pais_model');
+        $this->load->model('Aficion_model');
         $data['paises'] = $this->Pais_model->r();
+        $data['aficiones'] = $this->Aficion_model->r();
         frame($this, 'persona/c', $data);
     }
 
@@ -18,10 +20,12 @@ class Persona extends CI_Controller
         $nombre = isset($_POST['nombre']) ? $_POST['nombre'] : null;
         $idPaisNace = isset($_POST['idPaisNace']) ? $_POST['idPaisNace'] : null;
         $idPaisVive = isset($_POST['idPaisVive']) ? $_POST['idPaisVive'] : null;
+        $idGustos = isset($_POST['idGusto']) ? $_POST['idGusto'] : [];
+        $idOdios = isset($_POST['idOdio']) ? $_POST['idOdio'] : [];
 
         $this->load->model('Persona_model');
         try {
-            $this->Persona_model->c($nombre, $idPaisNace, $idPaisVive);
+            $this->Persona_model->c($nombre, $idPaisNace, $idPaisVive, $idGustos, $idOdios);
             header('Location:' . base_url() . 'persona/r');
         } catch (Exception $e) {
             prg($e->getMessage(), 'persona/c');

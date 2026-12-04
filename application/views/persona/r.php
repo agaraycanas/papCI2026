@@ -9,6 +9,8 @@
             <th>Nombre</th>
             <th>País de nacimiento</th>
             <th>País de residencia</th>
+            <th>Gustos</th>
+            <th>Odios</th>
             <th>Editar</th>
             <th>Borrar</th>
         </thead>
@@ -18,6 +20,17 @@
                     <td><?= $persona->nombre ?></td>
                     <td><?= $persona->nace != null ? $persona->nace->nombre : '-' ?></td>
                     <td><?= $persona->vive != null ? $persona->vive->nombre : '-' ?></td>
+                    <td>
+                        <?php foreach ($persona->ownGustoList as $gusto): ?>
+                            <?= $gusto->aficion->nombre . ' ' ?>
+                        <?php endforeach; ?>
+                    </td>
+                    <td>
+                        <?php foreach ($persona->ownOdioList as $odio): ?>
+                            <?= $odio->aficion->nombre . ' ' ?>
+                        <?php endforeach; ?>
+                    </td>
+
 
                     <td>
                         <form id="idFormEditar" action="<?= base_url() ?>persona/u" method="get">
@@ -34,7 +47,6 @@
                                 <img src="<?= base_url() ?>assets/img/icons/trash.png" height="20" width="20" />
                             </button>
                         </form>
-
                     </td>
                 </tr>
             <?php endforeach; ?>

@@ -1,17 +1,33 @@
 <?php
 class Persona_model extends CI_Model
 {
-    public function c($nombre, $idPaisNace, $idPaisVive)
+    public function c($nombre, $idPaisNace, $idPaisVive, $idGustos, $idOdios)
     {
         if ($nombre == '') {
             throw new Exception("El nombre de persona no puede estar vacío");
         }
 
         $persona = R::dispense('persona');
+
         $persona->nombre = $nombre;
 
         $persona->nace = R::load('pais', $idPaisNace);
         $persona->vive = R::load('pais', $idPaisVive);
+
+        foreach ($idGustos as $idGusto) {
+            $gusto = R::dispense('gusto');
+            $gusto->aficion = R::load('aficion', $idGusto);
+            $gusto->persona = $persona;
+            R::store($gusto);
+        }
+
+        foreach ($idOdios as $idOdio) {
+            $odio = R::dispense('odio');
+            $odio->aficion = R::load('aficion', $idOdio);
+            $odio->persona = $persona;
+            R::store($odio);
+        }
+
         R::store($persona);
 
     }

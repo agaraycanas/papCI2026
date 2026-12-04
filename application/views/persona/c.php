@@ -22,6 +22,24 @@
             </select>
         </fieldset>
 
+        <fieldset>
+            <legend>Aficiones afines</legend>
+            <?php foreach ($aficiones as $aficion): ?>
+                <input type="checkbox" id="idg-<?= $aficion->id ?>" name="idGusto[]" value="<?= $aficion->id ?>" />
+                <label for="idg-<?= $aficion->id ?>"><?= $aficion->nombre ?></label>
+            <?php endforeach; ?>
+        </fieldset>
+
+        <fieldset>
+            <legend>Aficiones detestadas</legend>
+            <?php foreach ($aficiones as $aficion): ?>
+                <input type="checkbox" id="ido-<?= $aficion->id ?>" name="idOdio[]" value="<?= $aficion->id ?>" />
+                <label for="ido-<?= $aficion->id ?>">
+                    <?= $aficion->nombre ?>
+                </label>
+            <?php endforeach; ?>
+        </fieldset>
+
         <input type="submit" />
     </form>
 </div>
