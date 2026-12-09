@@ -19,7 +19,7 @@
 		</li>
 		<!--
 		<li class="ms-auto">
-			<?php if (!isset($_header['persona'])): ?>
+			<?php if (!isset($_header['user'])): ?>
 				<a href="<?= base_url() ?>persona/login">LOGIN</a>
 				<a href="<?= base_url() ?>persona/c">REGISTRO</a>
 			<?php else: ?>

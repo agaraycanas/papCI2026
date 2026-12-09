@@ -4,7 +4,7 @@ function frame($controlador, $rutaVista, $datos = [])
     if (session_status() == PHP_SESSION_NONE) {
         session_start();
     }
-    if (isset($_SESSION['persona'])) {
+    if (isset($_SESSION['user'])) {
         $datos['_header']['user'] = $_SESSION['user'];
     }
     $controlador->load->view('_t/head', $datos);

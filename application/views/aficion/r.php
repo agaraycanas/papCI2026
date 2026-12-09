@@ -6,6 +6,8 @@
     <table class="table table-striped">
         <thead>
             <th>Nombre</th>
+            <th>Aficionados</th>
+            <th>Haters</th>
             <th>Editar</th>
             <th>Borrar</th>
         </thead>
@@ -13,6 +15,20 @@
             <?php foreach ($aficions as $aficion): ?>
                 <tr>
                     <td><?= $aficion->nombre ?></td>
+
+                    <td>
+                        <?php foreach ($aficion->ownGustoList as $gusto): ?>
+                            <?= $gusto->persona->nombre ?>
+                        <?php endforeach; ?>
+                    </td>
+
+                    <td>
+                        <?php foreach ($aficion->ownOdioList as $odio): ?>
+                            <?= $odio->persona->nombre ?>
+                        <?php endforeach; ?>
+                    </td>
+
+
                     <td>
                         <form id="idFormEditar" action="<?= base_url() ?>aficion/u" method="get">
                             <input type="hidden" name="id" value="<?= $aficion->id ?>" />

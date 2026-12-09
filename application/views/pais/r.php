@@ -6,6 +6,8 @@
     <table class="table table-striped">
         <thead>
             <th>Nombre</th>
+            <th>Nacidos</th>
+            <th>Residentes</th>
             <th>Editar</th>
             <th>Borrar</th>
         </thead>
@@ -13,6 +15,20 @@
             <?php foreach ($paiss as $pais): ?>
                 <tr>
                     <td><?= $pais->nombre ?></td>
+
+                    <td>
+                        <?php foreach ($pais->alias('nace')->ownPersonaList as $nacido): ?>
+                            <?= $nacido->nombre ?>
+                        <?php endforeach; ?>
+                    </td>
+
+                    <td>
+                        <?php foreach ($pais->alias('vive')->ownPersonaList as $residente): ?>
+                            <?= $residente->nombre ?>
+                        <?php endforeach; ?>
+                    </td>
+
+
                     <td>
                         <form id="idFormEditar" action="<?= base_url() ?>pais/u" method="get">
                             <input type="hidden" name="id" value="<?= $pais->id ?>" />
