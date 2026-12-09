@@ -1,4 +1,21 @@
-<?php R::aliases(['nace' => 'pais', 'vive' => 'pais']); ?>
+<?php
+R::aliases(['nace' => 'pais', 'vive' => 'pais']);
+function getIds($p, $tipo)
+{
+    $listaIDS = [];
+    if ($tipo == 'gusto') {
+        foreach ($p->ownGustoList as $gusto) {
+            $listaIDS[] = $gusto->aficion->id;
+        }
+    } else { //odios
+        foreach ($p->ownOdioList as $odio) {
+            $listaIDS[] = $odio->aficion->id;
+        }
+
+    }
+    return $listaIDS;
+}
+?>
 <div class="container">
     <h1>Editar persona</h1>
     <form action="<?= base_url() ?>persona/uPost" method="post">
@@ -31,6 +48,25 @@
                 <?php endforeach; ?>
             </select>
         </fieldset>
+
+        <fieldset>
+            <legend>Gustos</legend>
+            <?php foreach ($aficiones as $aficion): ?>
+                <?php $s = in_array($aficion->id, getIds($persona, 'gusto')) ? 'checked="checked"' : ''; ?>
+                <input type="checkbox" id="idg-<?= $aficion->id ?>" name="idGusto[]" value="<?= $aficion->id ?>" <?= $s ?> />
+                <label for="idg-<?= $aficion->id ?>"><?= $aficion->nombre ?></label>
+            <?php endforeach; ?>
+        </fieldset>
+
+        <fieldset>
+            <legend>Aversiones</legend>
+            <?php foreach ($aficiones as $aficion): ?>
+                <?php $s = in_array($aficion->id, getIds($persona, 'odio')) ? 'checked="checked"' : ''; ?>
+                <input type="checkbox" id="ido-<?= $aficion->id ?>" name="idOdio[]" value="<?= $aficion->id ?>" <?= $s ?> />
+                <label for="ido-<?= $aficion->id ?>"><?= $aficion->nombre ?></label>
+            <?php endforeach; ?>
+        </fieldset>
+
 
         <input type="submit" />
     </form>

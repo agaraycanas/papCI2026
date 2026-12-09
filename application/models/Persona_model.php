@@ -56,7 +56,7 @@ class Persona_model extends CI_Model
         return R::load('persona', $id);
     }
 
-    public function u($id, $nombre, $idPaisNace, $idPaisVive)
+    public function u($id, $nombre, $idPaisNace, $idPaisVive, $idsGusto, $idsOdio)
     {
         if ($nombre == '') {
             throw new Exception("El nombre de persona no puede estar vacío");
@@ -69,6 +69,24 @@ class Persona_model extends CI_Model
         $persona->nombre = $nombre;
         $persona->nace = R::load('pais', $idPaisNace);
         $persona->vive = R::load('pais', $idPaisVive);
+
+        // Borramos todos los gustos
+        foreach ($persona->ownGustoList as $gusto) {
+            $aficion = $gusto->aficion;
+            R::trash($gusto);
+            R::store($persona);
+            //R::store($aficion);
+        }
+        // Renovamos gustos
+        foreach ($idsGusto as $idAficion) {
+            $aficion = R::load('aficion', $idAficion);
+            $gusto = R::dispense('gusto');
+            $gusto->persona = $persona;
+            $gusto->aficion = $aficion;
+            R::store($persona);
+            R::store($aficion);
+        }
+
         R::store($persona);
     }
 }
