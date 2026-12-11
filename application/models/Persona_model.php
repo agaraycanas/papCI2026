@@ -72,19 +72,32 @@ class Persona_model extends CI_Model
 
         // Borramos todos los gustos
         foreach ($persona->ownGustoList as $gusto) {
-            $aficion = $gusto->aficion;
+            $gusto->aficion = null;
+            $gusto->persona = null;
             R::trash($gusto);
-            R::store($persona);
-            //R::store($aficion);
         }
+
         // Renovamos gustos
         foreach ($idsGusto as $idAficion) {
-            $aficion = R::load('aficion', $idAficion);
             $gusto = R::dispense('gusto');
             $gusto->persona = $persona;
-            $gusto->aficion = $aficion;
-            R::store($persona);
-            R::store($aficion);
+            $gusto->aficion = R::load('aficion', $idAficion);
+            R::store($gusto);
+        }
+
+        // Borramos todos los odios
+        foreach ($persona->ownOdioList as $odio) {
+            $odio->aficion = null;
+            $odio->persona = null;
+            R::trash($odio);
+        }
+
+        // Renovamos gustos
+        foreach ($idsOdio as $idOdio) {
+            $odio = R::dispense('odio');
+            $odio->persona = $persona;
+            $odio->aficion = R::load('aficion', $idOdio);
+            R::store($odio);
         }
 
         R::store($persona);
