@@ -71,11 +71,7 @@ class Persona_model extends CI_Model
         $persona->vive = R::load('pais', $idPaisVive);
 
         // Borramos todos los gustos
-        foreach ($persona->ownGustoList as $gusto) {
-            $gusto->aficion = null;
-            $gusto->persona = null;
-            R::trash($gusto);
-        }
+        R::trashAll(R::find('gusto', 'persona_id = ?', [$persona->id]));
 
         // Renovamos gustos
         foreach ($idsGusto as $idAficion) {
@@ -86,13 +82,9 @@ class Persona_model extends CI_Model
         }
 
         // Borramos todos los odios
-        foreach ($persona->ownOdioList as $odio) {
-            $odio->aficion = null;
-            $odio->persona = null;
-            R::trash($odio);
-        }
+        R::trashAll(R::find('odio', 'persona_id = ?', [$persona->id]));
 
-        // Renovamos gustos
+        // Renovamos odios
         foreach ($idsOdio as $idOdio) {
             $odio = R::dispense('odio');
             $odio->persona = $persona;
